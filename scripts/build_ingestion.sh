@@ -69,12 +69,20 @@ end_group "Staging the dev tooling from $WORKSPACE_DIR/development ..."
 ##
 
 IMAGE_NAME="$KALISIO_DOCKERHUB_URL/kalisio/$NAME"
-IMAGE_TAG=latest
-
+# Image tags: 'dev' on master, 'dev-<custom>' on other branches, '<version>' on
+# release tags, plus 'latest' for the highest stable release.
+IMAGE_TAG=dev
 # A tagged commit publishes the release version, as the api image does: the
 # charts default to their appVersion, so the tag must exist on Docker Hub.
 if [[ -n "$GIT_TAG" ]]; then
     IMAGE_TAG=$VERSION
+else
+    GIT_BRANCH=$(get_git_branch "$ROOT_DIR")
+    if [ -n "$GIT_BRANCH" ] && [ "$GIT_BRANCH" != "master" ]; then
+        CUSTOM=$(get_custom_from_git_ref "$GIT_BRANCH")
+        [ -z "$CUSTOM" ] && CUSTOM="${GIT_BRANCH//\//-}"
+        IMAGE_TAG="dev-$CUSTOM"
+    fi
 fi
 
 begin_group "Building container $IMAGE_NAME:$IMAGE_TAG ..."
@@ -89,6 +97,10 @@ DOCKER_BUILDKIT=1 docker build \
 
 if [ "$PUBLISH" = true ]; then
     docker push "$IMAGE_NAME:$IMAGE_TAG"
+    if [[ -n "$GIT_TAG" ]] && is_latest_release "$ROOT_DIR" "$VERSION" "v"; then
+        docker tag "$IMAGE_NAME:$IMAGE_TAG" "$IMAGE_NAME:latest"
+        docker push "$IMAGE_NAME:latest"
+    fi
 fi
 
 docker logout "$KALISIO_DOCKERHUB_URL"
