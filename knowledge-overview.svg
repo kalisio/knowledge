@@ -115,6 +115,7 @@
 @keyframes o104_130{0%,74.29%{opacity:0}77.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}.pt{display:none}}
 </style>
+<rect id="bg" x="0" y="0" width="1200" height="675" rx="24" fill="#141218"/>
 <text x="40" y="44" font-size="13" fill="#CFBDFE" font-weight="700">1 · REPOSITORY INGESTION</text>
 <text x="680" y="44" font-size="13" fill="#CFBDFE" font-weight="700">2 · QUESTION, SOURCED ANSWER</text>
 <path d="M640 30 v600" stroke="#2A2733" stroke-width="1.5" stroke-dasharray="2 6"/>
