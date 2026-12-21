@@ -9,6 +9,8 @@
 
 _A Retrieval-Augmented Generation (RAG) solution specialised in the Kalisio ecosystem._
 
+<p align="center"><img src="./docs/public/knowledge-overview.svg" alt="Kalisio Knowledge overview: repository ingestion into Qdrant and sourced answers" width="100%"></p>
+
 ## Documentation
 
 Detailed documentation is available at the following [link](https://kalisio.github.io/knowledge).

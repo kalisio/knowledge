@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d" font-family="Manrope, Roboto, 'Segoe UI', Arial, sans-serif">
+<title id="t">Knowledge: global view, from repository ingestion to a sourced answer</title>
+<desc id="d">Kalisio repositories are cloned, split by format, embedded and indexed in Qdrant. A question asked in the chat goes through translation, the vector search retrieves the closest excerpts from Qdrant, then the LLM writes an answer that cites these same files as sources.</desc>
+<style>
+.ty{animation:ty 14.0s steps(30) infinite}
+@keyframes ty{0%,35.71%{clip-path:inset(0 100% 0 0)}45.71%,92.86%{clip-path:inset(0 0 0 0)}97.14%,100%{clip-path:inset(0 100% 0 0)}}
+.th{opacity:0;animation:th 14.0s infinite}
+@keyframes th{0%,60.00%{opacity:0}61.43%,63.57%{opacity:1}65.00%,100%{opacity:0}}
+.flow{stroke-dasharray:6 8}
+.pt{opacity:0}
+.pulse{animation-name:none}
+.o2_130{animation:o2_130 14.0s infinite}
+.o5_130{animation:o5_130 14.0s infinite}
+.o8_130{animation:o8_130 14.0s infinite}
+.o10_130{animation:o10_130 14.0s infinite}
+.o14_130{animation:o14_130 14.0s infinite}
+.o94_130{animation:o94_130 14.0s infinite}
+.o16_130{animation:o16_130 14.0s infinite}
+.s26{transform-box:fill-box;transform-origin:left;animation:s26 14.0s infinite}
+.o22_130{animation:o22_130 14.0s infinite}
+.o34_130{animation:o34_130 14.0s infinite}
+.o17_130{animation:o17_130 14.0s infinite}
+.s27{transform-box:fill-box;transform-origin:left;animation:s27 14.0s infinite}
+.o23_130{animation:o23_130 14.0s infinite}
+.o35_130{animation:o35_130 14.0s infinite}
+.o19_130{animation:o19_130 14.0s infinite}
+.s28{transform-box:fill-box;transform-origin:left;animation:s28 14.0s infinite}
+.o24_130{animation:o24_130 14.0s infinite}
+.o36_130{animation:o36_130 14.0s infinite}
+.o20_130{animation:o20_130 14.0s infinite}
+.s29{transform-box:fill-box;transform-origin:left;animation:s29 14.0s infinite}
+.o25_130{animation:o25_130 14.0s infinite}
+.o37_130{animation:o37_130 14.0s infinite}
+.s30{transform-box:fill-box;transform-origin:left;animation:s30 14.0s infinite}
+.o26_130{animation:o26_130 14.0s infinite}
+.o38_130{animation:o38_130 14.0s infinite}
+.s32{transform-box:fill-box;transform-origin:left;animation:s32 14.0s infinite}
+.o28_130{animation:o28_130 14.0s infinite}
+.o39_130{animation:o39_130 14.0s infinite}
+.o12_130{animation:o12_130 14.0s infinite}
+.o18_130{animation:o18_130 14.0s infinite}
+.o40_130{animation:o40_130 14.0s infinite}
+.o41_130{animation:o41_130 14.0s infinite}
+.o42_130{animation:o42_130 14.0s infinite}
+.o43_130{animation:o43_130 14.0s infinite}
+.o44_130{animation:o44_130 14.0s infinite}
+.o45_130{animation:o45_130 14.0s infinite}
+.o46_130{animation:o46_130 14.0s infinite}
+.o47_130{animation:o47_130 14.0s infinite}
+.o48_130{animation:o48_130 14.0s infinite}
+.o76_130{animation:o76_130 14.0s infinite}
+.o74_90{animation:o74_90 14.0s infinite}
+.m0{offset-path:path('M545 158 C605 158 630 290 700 250');offset-rotate:0deg;animation:m0 14.0s infinite}
+.m1{offset-path:path('M525 310 C585 310 630 290 710 278');offset-rotate:0deg;animation:m1 14.0s infinite}
+.m2{offset-path:path('M497 346 C557 346 630 290 720 306');offset-rotate:0deg;animation:m2 14.0s infinite}
+.o66_130{animation:o66_130 14.0s infinite}
+.o70_130{animation:o70_130 14.0s infinite}
+.o74_130{animation:o74_130 14.0s infinite}
+.o84_130{animation:o84_130 14.0s infinite}
+.o89_130{animation:o89_130 14.0s infinite}
+.o96_130{animation:o96_130 14.0s infinite}
+.o100_130{animation:o100_130 14.0s infinite}
+.o104_130{animation:o104_130 14.0s infinite}
+@keyframes o2_130{0%,1.43%{opacity:0}4.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o5_130{0%,3.57%{opacity:0}6.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o8_130{0%,5.71%{opacity:0}8.57%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o10_130{0%,7.86%{opacity:0}10.71%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o14_130{0%,10.00%{opacity:0}12.86%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o94_130{0%,67.14%{opacity:0}70.00%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o16_130{0%,11.43%{opacity:0}14.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s26{0%,18.57%{transform:scaleX(0)}22.14%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o22_130{0%,15.71%{opacity:0}18.57%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o34_130{0%,24.29%{opacity:0}27.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o17_130{0%,12.50%{opacity:0}15.36%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s27{0%,19.43%{transform:scaleX(0)}23.00%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o23_130{0%,16.57%{opacity:0}19.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o35_130{0%,25.00%{opacity:0}27.86%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o19_130{0%,13.57%{opacity:0}16.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s28{0%,20.29%{transform:scaleX(0)}23.86%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o24_130{0%,17.43%{opacity:0}20.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o36_130{0%,25.71%{opacity:0}28.57%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o20_130{0%,14.64%{opacity:0}17.50%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s29{0%,21.14%{transform:scaleX(0)}24.71%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o25_130{0%,18.29%{opacity:0}21.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o37_130{0%,26.43%{opacity:0}29.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s30{0%,22.00%{transform:scaleX(0)}25.57%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o26_130{0%,19.14%{opacity:0}22.00%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o38_130{0%,27.14%{opacity:0}30.00%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes s32{0%,22.86%{transform:scaleX(0)}26.43%,92.86%{transform:scaleX(1)}97.14%,100%{transform:scaleX(0)}}
+@keyframes o28_130{0%,20.00%{opacity:0}22.86%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o39_130{0%,27.86%{opacity:0}30.71%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o12_130{0%,8.57%{opacity:0}11.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o18_130{0%,12.86%{opacity:0}15.71%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o40_130{0%,28.57%{opacity:0}31.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o41_130{0%,29.71%{opacity:0}32.57%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o42_130{0%,30.29%{opacity:0}33.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o43_130{0%,30.86%{opacity:0}33.71%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o44_130{0%,31.43%{opacity:0}34.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o45_130{0%,32.57%{opacity:0}35.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o46_130{0%,33.14%{opacity:0}36.00%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o47_130{0%,33.71%{opacity:0}36.57%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o48_130{0%,34.29%{opacity:0}37.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o76_130{0%,54.29%{opacity:0}57.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o74_90{0%,52.86%{opacity:0}55.71%,64.29%{opacity:1}67.14%,100%{opacity:0}}
+@keyframes m0{0%,55.00%{offset-distance:0%;opacity:0}55.71%{opacity:1}61.43%{opacity:1}62.14%,100%{offset-distance:100%;opacity:0}}
+@keyframes m1{0%,56.79%{offset-distance:0%;opacity:0}57.50%{opacity:1}63.21%{opacity:1}63.93%,100%{offset-distance:100%;opacity:0}}
+@keyframes m2{0%,58.57%{offset-distance:0%;opacity:0}59.29%{opacity:1}65.00%{opacity:1}65.71%,100%{offset-distance:100%;opacity:0}}
+@keyframes o66_130{0%,47.14%{opacity:0}50.00%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o70_130{0%,50.00%{opacity:0}52.86%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o74_130{0%,52.86%{opacity:0}55.71%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o84_130{0%,60.00%{opacity:0}62.86%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o89_130{0%,63.57%{opacity:0}66.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o96_130{0%,68.57%{opacity:0}71.43%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o100_130{0%,71.43%{opacity:0}74.29%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@keyframes o104_130{0%,74.29%{opacity:0}77.14%,92.86%{opacity:1}97.14%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.pt{display:none}}
+</style>
+<text x="40" y="44" font-size="13" fill="#CFBDFE" font-weight="700">1 · REPOSITORY INGESTION</text>
+<text x="680" y="44" font-size="13" fill="#CFBDFE" font-weight="700">2 · QUESTION, SOURCED ANSWER</text>
+<path d="M640 30 v600" stroke="#2A2733" stroke-width="1.5" stroke-dasharray="2 6"/>
+<text x="40" y="80" font-size="14" fill="#9C97A8" font-weight="700">Repositories</text>
+<text x="216" y="80" font-size="14" fill="#9C97A8" font-weight="700">Format</text>
+<text x="304" y="80" font-size="14" fill="#9C97A8" font-weight="700">Embeddings</text>
+<text x="520" y="80" font-size="14" fill="#9C97A8" font-weight="700" text-anchor="middle">Qdrant</text>
+<g class="o2_130"><rect x="40" y="100" width="160" height="64" rx="12" fill="#211F24" stroke="#3A3542" stroke-width="1.5"/><circle cx="60" cy="132" r="10" fill="none" stroke="#CFBDFE" stroke-width="2"/><circle cx="60" cy="132" r="3.5" fill="#CFBDFE"/><text x="74" y="129" font-size="13" fill="#ECEFF1" font-weight="700">kano</text><text x="74" y="148" font-size="12" fill="#9C97A8">git clone</text></g>
+<g class="o5_130"><rect x="40" y="180" width="160" height="64" rx="12" fill="#211F24" stroke="#3A3542" stroke-width="1.5"/><circle cx="60" cy="212" r="10" fill="none" stroke="#CFBDFE" stroke-width="2"/><circle cx="60" cy="212" r="3.5" fill="#CFBDFE"/><text x="74" y="209" font-size="13" fill="#ECEFF1" font-weight="700">kdk-ekosystem</text><text x="74" y="228" font-size="12" fill="#9C97A8">git clone</text></g>
+<g class="o8_130"><rect x="40" y="260" width="160" height="64" rx="12" fill="#211F24" stroke="#3A3542" stroke-width="1.5"/><circle cx="60" cy="292" r="10" fill="none" stroke="#CFBDFE" stroke-width="2"/><circle cx="60" cy="292" r="3.5" fill="#CFBDFE"/><text x="74" y="289" font-size="13" fill="#ECEFF1" font-weight="700">service-ekosystem</text><text x="74" y="308" font-size="12" fill="#9C97A8">git clone</text></g>
+<g class="o10_130"><rect x="40" y="340" width="160" height="64" rx="12" fill="#211F24" stroke="#3A3542" stroke-width="1.5"/><circle cx="60" cy="372" r="10" fill="none" stroke="#CFBDFE" stroke-width="2"/><circle cx="60" cy="372" r="3.5" fill="#CFBDFE"/><text x="74" y="369" font-size="13" fill="#ECEFF1" font-weight="700">kazarr</text><text x="74" y="388" font-size="12" fill="#9C97A8">git clone</text></g>
+<g class="o14_130"><rect x="40" y="424" width="160" height="26" rx="13" fill="#211F24"/><text x="120" y="442" font-size="13" fill="#CFBDFE" font-weight="700" text-anchor="middle">Your repositories</text></g>
+<g class="o94_130 hl"><rect x="38" y="98" width="164" height="68" rx="13" fill="none" stroke="#CFBDFE" stroke-width="2.5"/><rect x="38" y="178" width="164" height="68" rx="13" fill="none" stroke="#CFBDFE" stroke-width="2.5"/><rect x="38" y="258" width="164" height="68" rx="13" fill="none" stroke="#CFBDFE" stroke-width="2.5"/></g>
+<g transform="translate(12 0)"><g class="o16_130"><rect x="204" y="104" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="121" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.md</text></g></g>
+<g transform="translate(12 0)"><g class="o94_130 hl"><rect x="204" y="104" width="56" height="24" rx="12" fill="#6E5AA6"/><text x="232" y="121" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">.md</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="121" font-size="13" fill="#9C97A8">[</text><rect class="s26" x="301" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.35"/><rect class="s26" x="313" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.72"/><rect class="s26" x="325" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.49"/><rect class="s26" x="337" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.86"/><rect class="s26" x="349" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.63"/><rect class="s26" x="361" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.40"/><rect class="s26" x="373" y="109" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.77"/><text x="386" y="121" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o22_130 flow" d="M266 116 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o34_130 flow" d="M412 116 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<g transform="translate(12 0)"><g class="o17_130"><rect x="204" y="160" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="177" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.js</text></g></g>
+<g transform="translate(12 0)"><g class="o94_130 hl"><rect x="204" y="160" width="56" height="24" rx="12" fill="#6E5AA6"/><text x="232" y="177" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">.js</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="177" font-size="13" fill="#9C97A8">[</text><rect class="s27" x="301" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.54"/><rect class="s27" x="313" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.91"/><rect class="s27" x="325" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.68"/><rect class="s27" x="337" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.45"/><rect class="s27" x="349" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.82"/><rect class="s27" x="361" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.59"/><rect class="s27" x="373" y="165" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.36"/><text x="386" y="177" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o23_130 flow" d="M266 172 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o35_130 flow" d="M412 172 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<g transform="translate(12 0)"><g class="o19_130"><rect x="204" y="216" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="233" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.vue</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="233" font-size="13" fill="#9C97A8">[</text><rect class="s28" x="301" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.73"/><rect class="s28" x="313" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.50"/><rect class="s28" x="325" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.87"/><rect class="s28" x="337" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.64"/><rect class="s28" x="349" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.41"/><rect class="s28" x="361" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.78"/><rect class="s28" x="373" y="221" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.55"/><text x="386" y="233" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o24_130 flow" d="M266 228 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o36_130 flow" d="M412 228 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<g transform="translate(12 0)"><g class="o20_130"><rect x="204" y="272" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="289" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.json</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="289" font-size="13" fill="#9C97A8">[</text><rect class="s29" x="301" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.92"/><rect class="s29" x="313" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.69"/><rect class="s29" x="325" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.46"/><rect class="s29" x="337" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.83"/><rect class="s29" x="349" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.60"/><rect class="s29" x="361" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.37"/><rect class="s29" x="373" y="277" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.74"/><text x="386" y="289" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o25_130 flow" d="M266 284 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o37_130 flow" d="M412 284 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<g transform="translate(12 0)"><g class="o22_130"><rect x="204" y="328" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="345" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.yml</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="345" font-size="13" fill="#9C97A8">[</text><rect class="s30" x="301" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.51"/><rect class="s30" x="313" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.88"/><rect class="s30" x="325" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.65"/><rect class="s30" x="337" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.42"/><rect class="s30" x="349" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.79"/><rect class="s30" x="361" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.56"/><rect class="s30" x="373" y="333" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.93"/><text x="386" y="345" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o26_130 flow" d="M266 340 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o38_130 flow" d="M412 340 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<g transform="translate(12 0)"><g class="o23_130"><rect x="204" y="384" width="56" height="24" rx="12" fill="none" stroke="#CFBDFE" stroke-opacity=".6"/><text x="232" y="401" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="middle">.py</text></g></g>
+<g transform="translate(12 0)"><g><text x="292" y="401" font-size="13" fill="#9C97A8">[</text><rect class="s32" x="301" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.70"/><rect class="s32" x="313" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.47"/><rect class="s32" x="325" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.84"/><rect class="s32" x="337" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.61"/><rect class="s32" x="349" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.38"/><rect class="s32" x="361" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.75"/><rect class="s32" x="373" y="389" width="8" height="14" rx="2" fill="#CFBDFE" fill-opacity="0.52"/><text x="386" y="401" font-size="13" fill="#9C97A8">]</text></g></g>
+<g transform="translate(12 0)"><path class="o28_130 flow" d="M266 396 h20" stroke="#6E5AA6" stroke-width="2" fill="none"/></g>
+<path class="o39_130 flow" d="M412 396 h28" stroke="#6E5AA6" stroke-width="2" fill="none"/>
+<text x="364" y="456" font-size="12" fill="#9C97A8" text-anchor="middle">multilingual model</text>
+<g transform="translate(445 96)"><path d="M0 20 v320 a75 18 0 0 0 150 0 v-320" fill="#211F24" stroke="#6E5AA6" stroke-width="2"/><ellipse cx="75" cy="20" rx="75" ry="18" fill="#2A2733" stroke="#6E5AA6" stroke-width="2"/><path d="M0 130 a75 18 0 0 0 150 0 M0 240 a75 18 0 0 0 150 0" fill="none" stroke="#3A3542" stroke-width="1.5"/><circle class="pulse o40_130" cx="30" cy="70" r="4.5" fill="#CFBDFE"/><circle class="pulse o40_130" cx="100" cy="62" r="4.5" fill="#CFBDFE"/><circle class="pulse o41_130" cx="62" cy="104" r="4.5" fill="#CFBDFE"/><circle class="pulse o42_130" cx="122" cy="118" r="4.5" fill="#CFBDFE"/><circle class="pulse o43_130" cx="36" cy="170" r="4.5" fill="#CFBDFE"/><circle class="pulse o44_130" cx="94" cy="178" r="4.5" fill="#CFBDFE"/><circle class="pulse o44_130" cx="126" cy="226" r="4.5" fill="#CFBDFE"/><circle class="pulse o45_130" cx="52" cy="250" r="4.5" fill="#CFBDFE"/><circle class="pulse o46_130" cx="106" cy="292" r="4.5" fill="#CFBDFE"/><circle class="pulse o47_130" cx="30" cy="318" r="4.5" fill="#CFBDFE"/><circle class="pulse o48_130" cx="80" cy="214" r="4.5" fill="#CFBDFE"/><circle class="pulse o48_130" cx="128" cy="330" r="4.5" fill="#CFBDFE"/><g class="o76_130 hl"><circle cx="100" cy="62" r="11" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="62" r="5.5" fill="#FFF"/><circle cx="80" cy="214" r="11" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="80" cy="214" r="5.5" fill="#FFF"/><circle cx="52" cy="250" r="11" fill="none" stroke="#FFF" stroke-width="2"/><circle cx="52" cy="250" r="5.5" fill="#FFF"/></g></g>
+<g class="o44_130"><rect x="445" y="470" width="56" height="24" rx="12" fill="#6E5AA6"/><text x="473" y="487" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">code</text><rect x="509" y="470" width="96" height="24" rx="12" fill="none" stroke="#3A3542"/><text x="557" y="487" font-size="12" fill="#9C97A8" font-weight="700" text-anchor="middle">metadata</text></g>
+<text x="525" y="516" font-size="12" fill="#9C97A8" text-anchor="middle">2 vector collections</text>
+<path d="M597 300 C625 300 640 290 678 290" stroke="#6E5AA6" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+<path class="o74_90 flow" d="M597 300 C625 300 640 290 678 290" stroke="#CFBDFE" stroke-width="2.5" fill="none"/>
+<text x="638" y="318" font-size="11" fill="#CFBDFE" font-weight="700" text-anchor="middle">top-k</text>
+<rect class="pt m0" x="-13" y="-9" width="26" height="18" rx="4" fill="#FFF" stroke="#6E5AA6" stroke-width="2"/>
+<rect class="pt m1" x="-13" y="-9" width="26" height="18" rx="4" fill="#FFF" stroke="#6E5AA6" stroke-width="2"/>
+<rect class="pt m2" x="-13" y="-9" width="26" height="18" rx="4" fill="#FFF" stroke="#6E5AA6" stroke-width="2"/>
+<rect x="680" y="62" width="480" height="50" rx="12" fill="#211F24" stroke="#3A3542" stroke-width="1.5"/><path d="M696 77 h20 a4 4 0 0 1 4 4 v11 a4 4 0 0 1 -4 4 h-11 l-6 5 v-5 h-3 a4 4 0 0 1 -4 -4 v-11 a4 4 0 0 1 4 -4z" fill="none" stroke="#CFBDFE" stroke-width="2"/>
+<g class="ty"><text x="732" y="93" font-size="14" fill="#ECEFF1">How do I add a WMS layer to the Kano catalog?</text></g>
+<rect x="1118" y="71" width="32" height="32" rx="8" fill="#6E5AA6"/><path d="M1127 87 h14 m-5 -5 l5 5 -5 5" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="680.0" y="128" width="96" height="26" rx="13" fill="none" stroke="#3A3542"/><text x="728.0" y="146" font-size="12" fill="#9C97A8" font-weight="700" text-anchor="middle">Translation</text>
+<g class="o70_130"><rect x="680.0" y="128" width="96" height="26" rx="13" fill="#6E5AA6"/><text x="728.0" y="146" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">Translation</text></g>
+<text x="782.0" y="146" font-size="13" fill="#9C97A8" font-weight="700" text-anchor="middle">›</text>
+<rect x="788.0" y="128" width="136" height="26" rx="13" fill="none" stroke="#3A3542"/><text x="856.0" y="146" font-size="12" fill="#9C97A8" font-weight="700" text-anchor="middle">Top-k search</text>
+<g class="o74_130"><rect x="788.0" y="128" width="136" height="26" rx="13" fill="#6E5AA6"/><text x="856.0" y="146" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">Top-k search</text></g>
+<text x="930.0" y="146" font-size="13" fill="#9C97A8" font-weight="700" text-anchor="middle">›</text>
+<rect x="936.0" y="128" width="56" height="26" rx="13" fill="none" stroke="#3A3542"/><text x="964.0" y="146" font-size="12" fill="#9C97A8" font-weight="700" text-anchor="middle">LLM</text>
+<g class="o84_130"><rect x="936.0" y="128" width="56" height="26" rx="13" fill="#6E5AA6"/><text x="964.0" y="146" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">LLM</text></g>
+<g class="th"><text x="964.0" y="146" font-size="12" fill="#9C97A8">thinking</text></g>
+<g class="o89_130"><rect x="680" y="172" width="480" height="232" rx="12" fill="#1D1B22" stroke="#3A3542" stroke-width="1.5"/>
+<circle cx="708" cy="200" r="13" fill="#6E5AA6"/><path d="M702 200 l4 4 8 -8" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"/><text x="730" y="206" font-size="16" fill="#CFBDFE" font-weight="700">Knowledge</text>
+<rect x="1022" y="188" width="124" height="24" rx="12" fill="#6E5AA6"/><text x="1084" y="205" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">Sourced answer</text>
+<text x="698" y="240" font-size="15" fill="#ECEFF1">Declare the layer in the Kano catalog with a</text>
+<text x="698" y="262" font-size="15" fill="#ECEFF1"><tspan font-weight="700" fill="#CFBDFE">WMS</tspan> source: service URL, layer name and style,</text>
+<text x="698" y="284" font-size="15" fill="#ECEFF1">then add it to LAYERS_FILTER and restart.</text>
+<rect x="698" y="302" width="444" height="84" rx="8" fill="#141218" stroke="#2A2733"/>
+<text x="712" y="326" font-size="13" fill="#9C97A8" font-family="ui-monospace, Menlo, monospace">{ name: 'Radar', type: 'OverlayLayer',</text>
+<text x="712" y="346" font-size="13" fill="#9C97A8" font-family="ui-monospace, Menlo, monospace">  <tspan fill="#CFBDFE">wms</tspan>: { url: '…/wms', layers: '…' } }</text>
+<text x="712" y="372" font-size="12" fill="#6E5AA6" font-family="ui-monospace, Menlo, monospace">// cited excerpt · kano/docs/guides/customizing-kano.md</text></g>
+<text x="680" y="428" font-size="14" fill="#9C97A8" font-weight="700" class="o94_130">Cited sources</text>
+<g class="o96_130"><rect x="680" y="440" width="480" height="50" rx="10" fill="#211F24" stroke="#6E5AA6" stroke-width="1.5"/><rect x="694" y="454" width="44" height="22" rx="11" fill="#6E5AA6"/><text x="716.0" y="469" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">kano</text><text x="856" y="462" font-size="14" fill="#ECEFF1">docs/guides/customizing-kano.md</text><text x="856" y="479" font-size="11" fill="#9C97A8">Markdown</text><text x="1146" y="470" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="end">score .91</text></g>
+<g class="o100_130"><rect x="680" y="498" width="480" height="50" rx="10" fill="#211F24" stroke="#6E5AA6" stroke-width="1.5"/><rect x="694" y="512" width="109" height="22" rx="11" fill="#6E5AA6"/><text x="748.5" y="527" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">kdk-ekosystem</text><text x="856" y="520" font-size="14" fill="#ECEFF1">kdk-map-common/src/wms-utils.js</text><text x="856" y="537" font-size="11" fill="#9C97A8">JavaScript</text><text x="1146" y="528" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="end">score .87</text></g>
+<g class="o104_130"><rect x="680" y="556" width="480" height="50" rx="10" fill="#211F24" stroke="#6E5AA6" stroke-width="1.5"/><rect x="694" y="570" width="138" height="22" rx="11" fill="#6E5AA6"/><text x="763.0" y="585" font-size="12" fill="#FFF" font-weight="700" text-anchor="middle">service-ekosystem</text><text x="856" y="578" font-size="14" fill="#ECEFF1">service-katalog/src/hooks.js</text><text x="856" y="595" font-size="11" fill="#9C97A8">JavaScript</text><text x="1146" y="586" font-size="12" fill="#CFBDFE" font-weight="700" text-anchor="end">score .82</text></g>
+</svg>
