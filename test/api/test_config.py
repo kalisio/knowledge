@@ -18,8 +18,7 @@ _BASE_ENV = {
 
 # Optional variables a developer shell may have set; cleared so the tests
 # see the documented defaults.
-_OPTIONAL = ("KNOWLEDGE_AUTH_ENABLED", "APP_SECRET", "HOST", "PORT",
-             "JWT_ALGORITHM", "JWT_AUDIENCE", "JWT_ISSUER", "LLM_PROMPT")
+_OPTIONAL = ("HOST", "PORT", "LLM_PROMPT")
 
 
 # Build an ApiConfig from a known environment, bypassing the module cache.
@@ -32,31 +31,6 @@ def api_env(monkeypatch):
             monkeypatch.setenv(name, str(value))
         return api_config.Config()
     return build
-
-
-# --- auth_enabled: only the literal "false" disables auth -----------------
-
-def test_auth_is_enabled_by_default(api_env):
-    assert api_env().auth_enabled is True
-
-
-def test_the_literal_false_disables_auth_in_any_case(api_env):
-    assert api_env(KNOWLEDGE_AUTH_ENABLED="false").auth_enabled is False
-    assert api_env(KNOWLEDGE_AUTH_ENABLED="False").auth_enabled is False
-    assert api_env(KNOWLEDGE_AUTH_ENABLED="FALSE").auth_enabled is False
-
-
-def test_any_other_value_keeps_auth_enabled(api_env):
-    # Fail-safe direction: "0", "off", "no" are NOT recognised -- a typo in
-    # the deployment env must leave auth on, never silently open the API.
-    for value in ("0", "off", "no", "disabled", "true", "1"):
-        config = api_env(KNOWLEDGE_AUTH_ENABLED=value)
-        assert config.auth_enabled is True, value
-
-
-def test_the_app_secret_defaults_to_none(api_env):
-    # Optional by design: auth.py fails closed when auth is on without it.
-    assert api_env().app_secret is None
 
 
 # --- the LLM settings are required ----------------------------------------

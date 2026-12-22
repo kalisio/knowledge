@@ -1,8 +1,8 @@
 """Fixtures wiring the real pipeline to a throwaway workspace and index.
 
 Nothing here fakes the code under test: the ingestion job, the chunkers, the
-payload builder, Qdrant, FastAPI, the routing and the auth layer all run for
-real. Only the two external dependencies are replaced -- the embedding model
+payload builder, Qdrant, FastAPI and the routing all run for real. Only the
+two external dependencies are replaced -- the embedding model
 (a lexical stand-in, so a query really ranks the chunk it talks about) and
 the LLM (a recorder, so the prompt it receives can be asserted on).
 """
@@ -59,7 +59,6 @@ def base_env(root, qdrant_url):
         "LLM_API_KEY": "test-key",
         "LLM_MODEL": "test-llm",
         "LLM_ENDPOINT": "http://localhost:11434/v1/",
-        "KNOWLEDGE_AUTH_ENABLED": "false",
         "TOP_K": "6",
     }
 

@@ -1,10 +1,13 @@
-"""The endpoints the knowledge API exposes."""
+"""The endpoints the knowledge API exposes.
 
-from fastapi import APIRouter, Depends
+None of them authenticates: like the other Kalisio services, the API is
+reached through the API gateway, which validates the caller's JWT.
+"""
+
+from fastapi import APIRouter
 
 import api.services.retrieval as retrieval
 from api.schemas import AskRequest, AskResponse, Chunk, SearchRequest
-from api.services.security import verify_jwt
 
 router = APIRouter()
 
@@ -27,7 +30,6 @@ def health_check():
         "chunks from Qdrant, call the configured LLM, return a "
         "natural-language answer with its sources."
     ),
-    dependencies=[Depends(verify_jwt)],
 )
 def ask(request: AskRequest):
     return retrieval.answer_question(request.question)
@@ -42,7 +44,6 @@ def ask(request: AskRequest):
         "chunks from Qdrant without calling the LLM. Intended for callers "
         "that compose their own prompt."
     ),
-    dependencies=[Depends(verify_jwt)],
 )
 def search(request: SearchRequest):
     return retrieval.search_chunks(request.query, request.top_k)

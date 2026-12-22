@@ -1,13 +1,10 @@
-"""Starting the API: boot-time checks, configuration, auth and error codes.
+"""Starting the API: boot-time checks, configuration and error codes.
 
 The first leg of the journey -- before anything is ingested, the service has
 to come up, say what it is configured with, and answer sanely when the index
 is empty or the vector database is down.
 """
 
-import time
-
-import jwt
 import pytest
 from fastapi.testclient import TestClient
 
@@ -18,18 +15,6 @@ from api.main import app
 
 from conftest import base_env
 from helpers import CODE_COLLECTION, VECTOR_SIZE, requires_qdrant
-
-SECRET = "test-secret-please-use-32-plus-bytes"
-
-
-# Mint a token the way utils/make-jwt.py does.
-def make_token(secret=SECRET, aud="kalisio", iss="kalisio", ttl=3600,
-               algorithm="HS256"):
-    now = int(time.time())
-    return jwt.encode(
-        {"sub": "test", "aud": aud, "iss": iss, "iat": now, "exp": now + ttl},
-        secret, algorithm=algorithm)
-
 
 @pytest.mark.Startup
 class TestStartup:
@@ -81,10 +66,10 @@ class TestStartup:
         assert "indexed chunks" in pipeline.logs.text
         assert "EMPTY" not in pipeline.logs.text
 
-    # /health is the liveness probe: it must answer without a token, and it
-    # must not depend on Qdrant being up.
+    # /health is the liveness probe: it must answer, and it must not depend
+    # on Qdrant being up.
     @requires_qdrant
-    def test_health_needs_no_token(self, pipeline):
+    def test_health_answers(self, pipeline):
         response = pipeline.client.get("/health")
 
         assert response.status_code == 200
@@ -99,16 +84,6 @@ class TestStartup:
             with TestClient(app):
                 pass
 
-    # Auth on without a secret cannot verify any token: refuse to start
-    # rather than 500 on every request.
-    def test_auth_without_a_secret_refuses_to_start(self, configure):
-        configure(**{**base_env("/tmp/nowhere", "http://localhost:6333"),
-                     "KNOWLEDGE_AUTH_ENABLED": "true", "APP_SECRET": None})
-
-        with pytest.raises(RuntimeError, match="APP_SECRET"):
-            with TestClient(app):
-                pass
-
     # A vector database that is down must not keep the service from starting:
     # /health is what tells an orchestrator the process is alive, and the
     # lifespan banner is best-effort by design. An unreachable Qdrant used to
@@ -118,59 +93,6 @@ class TestStartup:
 
         with TestClient(app) as client:
             assert client.get("/health").status_code == 200
-
-
-@pytest.mark.Startup
-class TestAuth:
-    # Turn auth on with a known secret.
-    @pytest.fixture
-    def auth_on(self, pipeline, configure):
-        configure(**{**base_env(pipeline.development_dir, pipeline.qdrant_url),
-                     "KNOWLEDGE_AUTH_ENABLED": "true", "APP_SECRET": SECRET})
-        return pipeline
-
-    # No token at all.
-    def test_a_request_without_a_token_is_rejected(self, auth_on):
-        response = auth_on.client.post("/ask", json={"question": "hi"})
-
-        assert response.status_code == 401
-        assert response.headers["WWW-Authenticate"].startswith("Bearer")
-
-    # Every way a token can be wrong ends in the same 401, never a 500.
-    @pytest.mark.parametrize("token,label", [
-        ("not-a-jwt-at-all", "garbage"),
-        (make_token(secret="another-secret-entirely-32-bytes"), "wrong key"),
-        (make_token(aud="somebody-else"), "wrong audience"),
-        (make_token(iss="somebody-else"), "wrong issuer"),
-        (make_token(ttl=-3600), "expired"),
-    ])
-    def test_a_bad_token_is_rejected(self, auth_on, token, label):
-        response = auth_on.client.post(
-            "/ask", json={"question": "hi"},
-            headers={"Authorization": f"Bearer {token}"})
-
-        assert response.status_code == 401, label
-
-    # An unsigned token must never be accepted: the decoder pins the
-    # algorithm, so "alg: none" cannot talk its way in.
-    def test_an_unsigned_token_is_rejected(self, auth_on):
-        unsigned = jwt.encode(
-            {"sub": "attacker", "aud": "kalisio", "iss": "kalisio"},
-            key="", algorithm="none")
-
-        response = auth_on.client.post(
-            "/ask", json={"question": "hi"},
-            headers={"Authorization": f"Bearer {unsigned}"})
-
-        assert response.status_code == 401
-
-    # A token in the wrong scheme is not a bearer token.
-    def test_a_non_bearer_scheme_is_rejected(self, auth_on):
-        response = auth_on.client.post(
-            "/ask", json={"question": "hi"},
-            headers={"Authorization": f"Basic {make_token()}"})
-
-        assert response.status_code == 401
 
 
 @pytest.mark.Startup

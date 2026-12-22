@@ -76,7 +76,6 @@ class Config:
     max_answer_tokens: int = field(
         default_factory=lambda: env_int("MAX_ANSWER_TOKENS", 1024))
 
-
     # Service binding: 8187 is knowledge's port (team Bruno collection).
     host: str = field(default_factory=lambda: env_str("HOST", "127.0.0.1"))
     port: int = field(default_factory=lambda: env_int("PORT", 8187))
@@ -84,21 +83,6 @@ class Config:
     # Logging verbosity for the "knowledge" logger (stderr).
     log_level: str = field(
         default_factory=lambda: env_str("LOG_LEVEL", "INFO"))
-
-    # JWT auth. app_secret stays optional so the service can run with auth
-    # off; security.py fails closed if it is on while app_secret is missing.
-    # Any value but "false" keeps auth enabled.
-    auth_enabled: bool = field(
-        default_factory=lambda:
-        env_str("KNOWLEDGE_AUTH_ENABLED", "true").lower() != "false")
-    app_secret: str | None = field(
-        default_factory=lambda: os.getenv("APP_SECRET"))
-    jwt_algorithm: str = field(
-        default_factory=lambda: env_str("JWT_ALGORITHM", "HS256"))
-    jwt_audience: str = field(
-        default_factory=lambda: env_str("JWT_AUDIENCE", "kalisio"))
-    jwt_issuer: str = field(
-        default_factory=lambda: env_str("JWT_ISSUER", "kalisio"))
 
 
 _config = None

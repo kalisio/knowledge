@@ -15,20 +15,13 @@ from api.clients.vectordb import QdrantUnreachable
 import api.clients.vectordb as vectordb
 
 
-# Startup checks: fail fast on a broken auth configuration, then log the
-# effective configuration, auth state, and index readiness once at boot.
+# Startup: log the effective configuration and the index readiness once at
+# boot.
 @asynccontextmanager
 async def lifespan(app):
     config = get_config()
     configure_logging(config.log_level)
     log = get_logger("api")
-
-    # Fail fast: auth on without APP_SECRET means no token can be verified,
-    # so every authenticated request would 500.
-    if config.auth_enabled and not config.app_secret:
-        raise RuntimeError(
-            "APP_SECRET is required when auth is enabled -- set APP_SECRET "
-            "or disable auth with KNOWLEDGE_AUTH_ENABLED=false")
 
     # Best-effort startup banner -- introspection must never stop the server.
     try:
@@ -40,9 +33,7 @@ async def lifespan(app):
                  config.query_translation_model or "disabled")
         log.info("llm model=%s endpoint=%s",
                  config.llm_model, config.llm_endpoint)
-        log.info("auth %s | secrets: LLM_API_KEY=%s APP_SECRET=%s",
-                 "enabled" if config.auth_enabled else "DISABLED",
-                 _present(config.llm_api_key), _present(config.app_secret))
+        log.info("secrets: LLM_API_KEY=%s", _present(config.llm_api_key))
         _log_index_status(log, config.qdrant_collection_code)
     except Exception as exc:
         log.warning("startup banner skipped: %s", exc)
