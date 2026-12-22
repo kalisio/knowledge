@@ -14,18 +14,16 @@ It is a [FastAPI](https://fastapi.tiangolo.com/) application served by
 api/
 ├── bin.py              uvicorn.run("api.main:app", proxy_headers=True)
 ├── main.py             create_app(): lifespan checks, CORS, 503 handlers, router
-├── routes.py           the three endpoints, JWT dependency
+├── routes.py           the three endpoints
 ├── schemas.py          AskRequest · AskResponse · SearchRequest · Chunk
 ├── config.py           Config, from the environment; default prompts
 ├── services/
-│   ├── retrieval.py      retrieve · answer_question · search_chunks
-│   └── security.py       verify_jwt
-├── clients/
-│   ├── embeddings.py     encode(question) with the retrieval instruction
-│   ├── translation.py    detect_language · translations · Marian models
-│   ├── vectordb.py       search · count_chunks · read_payload (read-only)
-│   └── llm.py            ask(prompt) through the OpenAI SDK
-└── tools/make_jwt.py   a dev token signed with APP_SECRET
+│   └── retrieval.py      retrieve · answer_question · search_chunks
+└── clients/
+    ├── embeddings.py     encode(question) with the retrieval instruction
+    ├── translation.py    detect_language · translations · Marian models
+    ├── vectordb.py       search · count_chunks · read_payload (read-only)
+    └── llm.py            ask(prompt) through the OpenAI SDK
 ```
 
 ![Modules](/images/api-modules.svg)
@@ -39,6 +37,22 @@ api/
 | `GET` | `/health` |
 | `POST` | `/search` |
 | `POST` | `/ask` |
+
+### Authentication
+
+The API does not authenticate anyone: like the other Kalisio services, it is
+reached through the API gateway ([APISIX](https://apisix.apache.org/)), which
+checks the caller's JWT and forwards `/knowledge/*` to the API. In a cluster
+the API has no ingress of its own.
+
+```bash
+curl -H "Authorization: Bearer $(k-jwt kalisio dev kalisio kalisio-devs)" \
+     -H "Content-Type: application/json" \
+     -d '{"query": "cluster markers on a map layer", "top_k": 5}' \
+     https://api.dev.kalisio.xyz/knowledge/search
+```
+
+Locally, `http://localhost:8187` answers without a token.
 
 ### `POST /search` : Semantic search only
 
@@ -86,7 +100,6 @@ Only three settings are needed: `LLM_ENDPOINT`, `LLM_MODEL` and `LLM_API_KEY`.
 | `LLM_ENDPOINT` | base URL of an OpenAI-compatible API |
 | `LLM_MODEL` | chat model identifier |
 | `LLM_API_KEY` | key for the provider |
-| `APP_SECRET` | JWT signing secret, required unless `KNOWLEDGE_AUTH_ENABLED=false` |
 
 **Optional**
 
@@ -97,9 +110,6 @@ Only three settings are needed: `LLM_ENDPOINT`, `LLM_MODEL` and `LLM_API_KEY`.
 | `TOP_K` | `6` | passages retrieved for `/ask` |
 | `MAX_CONTEXT_CHARS` | `14000` | character budget of the context given to the LLM |
 | `MAX_ANSWER_TOKENS` | `1024` | `max_tokens` of the completion |
-| `KNOWLEDGE_AUTH_ENABLED` | `true` | anything but `false` keeps authentication on |
-| `JWT_ALGORITHM` | `HS256` | accepted signature algorithm |
-| `JWT_AUDIENCE` · `JWT_ISSUER` | `kalisio` · `kalisio` | expected `aud` and `iss` claims |
 | `HOST` · `PORT` | `127.0.0.1` · `8187` | binding; `0.0.0.0` in a container |
 | `LOG_LEVEL` | `INFO` | verbosity of the `knowledge.*` loggers |
 | `APP_VERSION` | `0.1.0` | version shown in the OpenAPI documentation |

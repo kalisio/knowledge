@@ -9,7 +9,9 @@
 :::tip
 In the Kalisio clusters, knowledge is three Helm releases, declared in
 [`kargo`](https://github.com/kalisio/kargo) (the charts  `knowledge-ingestion` and `knowledge-api` + [Qdrant chart](https://github.com/qdrant/qdrant-helm)) and instantiated per
-environment by `helmfile`
+environment by `helmfile`. The API is not exposed directly: the API gateway
+(APISIX) checks the JWT and routes `/knowledge/*` to it, as it does for the
+other Kalisio services.
 :::
 
 ### Interactions over time
@@ -30,14 +32,12 @@ knowledge/
 │   ├── config.py               every setting, read from the environment
 │   ├── logger.py
 │   ├── services/               what the API does
-│   │   ├── retrieval.py          phrasings → search → merge → context → LLM
-│   │   └── security.py           JWT bearer verification
-│   ├── clients/                what the API talks to
-│   │   ├── embeddings.py         question → vector (Qwen3 + instruction)
-│   │   ├── translation.py        language detection + Marian translation
-│   │   ├── vectordb.py           Qdrant, read-only
-│   │   └── llm.py                OpenAI-compatible chat completion
-│   └── tools/make_jwt.py       mint a dev token
+│   │   └── retrieval.py          phrasings → search → merge → context → LLM
+│   └── clients/                what the API talks to
+│       ├── embeddings.py         question → vector (Qwen3 + instruction)
+│       ├── translation.py        language detection + Marian translation
+│       ├── vectordb.py           Qdrant, read-only
+│       └── llm.py                OpenAI-compatible chat completion
 ├── ingestion/                the ingestion job ───────────── image knowledge-ingestion
 │   ├── bin.py                  entry point: one run, exit code
 │   ├── main.py                 the seven steps of a run

@@ -67,6 +67,5 @@ export INDEXED_REPOSITORIES=kdk
 export LLM_ENDPOINT=http://localhost:11434/v1/   # a local Ollama, for instance
 export LLM_MODEL=qwen2.5:7b
 export LLM_API_KEY=unused
-export KNOWLEDGE_AUTH_ENABLED=false
 ```
 :::
